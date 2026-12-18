@@ -1,0 +1,41 @@
+classDiagram
+class AccountFactory
+class TransactionBuilder
+class BankingFacade
+class AccountAccessProxy
+class FraudHandler
+class TransactionEventManager
+class Transfer
+class Cashback
+class Active
+class Frozen
+class Closed
+class Authenticator
+class Backup
+class ProfileAPI
+class SQLite
+ProfileAPI --> SQLite : profile and events
+ProfileAPI --> Authenticator : TOTP
+ProfileAPI --> Backup : single use code
+ProfileAPI --> Active
+ProfileAPI --> Frozen
+ProfileAPI --> Closed
+ProfileAPI --> Transfer
+ProfileAPI --> Cashback
+Cashback o-- Transfer : wraps
+Transfer --> BankingFacade
+BankingFacade --> AccountFactory
+BankingFacade --> TransactionBuilder
+BankingFacade --> AccountAccessProxy
+BankingFacade --> FraudHandler
+BankingFacade --> TransactionEventManager
+FraudHandler --> FraudHandler : next
+class ReviewCommand
+class CardCommand
+class WebSocketObserver
+class StaffAPI
+StaffAPI --> ReviewCommand : classify
+StaffAPI --> CardCommand : freeze or release
+ReviewCommand --> SQLite : decision history
+CardCommand --> SQLite : card state
+WebSocketObserver --> SQLite : observe revision

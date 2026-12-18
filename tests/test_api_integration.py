@@ -2,7 +2,7 @@
 
 from fastapi.testclient import TestClient
 
-from app.main import create_app
+from app.course_demo import create_app
 from app.module2_structural.banking_facade import BankingFacade
 from legacy.bad_transfer import process_transfer
 

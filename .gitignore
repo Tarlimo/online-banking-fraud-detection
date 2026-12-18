@@ -15,3 +15,4 @@ node_modules/
 # Local course deliverables (kept locally, not tracked in Git)
 presentation/
 report/
+yulduz.sqlite3*
