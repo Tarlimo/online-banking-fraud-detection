@@ -28,15 +28,7 @@ A legacy monolithic implementation (`legacy/bad_transfer.py`) is also included f
 ├── static/
 │   └── index.html               # Single-page live demo dashboard
 ├── tests/                       # Pytest unit & API integration tests (17 tests)
-├── diagrams/                    # Mermaid (.mmd) & rendered PNG UML diagrams
-├── scripts/
-│   └── generate_report.py       # Academic Word report generator
-├── report/
-│   └── Final_Report_Online_Banking.docx
-└── presentation/
-    ├── slides.md                # Marp 12-slide presentation
-    ├── Final_Presentation.pdf
-    └── speaker_notes.md
+└── diagrams/                    # Mermaid (.mmd) & rendered PNG UML diagrams
 ```
 
 ## Quick Start
@@ -59,15 +51,10 @@ A legacy monolithic implementation (`legacy/bad_transfer.py`) is also included f
    python -m pytest -v
    ```
 
-## Regenerating Documentation (Optional)
+## Regenerating UML Diagrams (Optional)
 
-- **Word report:**
-  ```bash
-  python scripts/generate_report.py
-  ```
-- **UML diagrams & PDF presentation** (requires `npm install`):
-  ```bash
-  npx mmdc -i diagrams/class_diagram.mmd -o diagrams/class_diagram.png -w 2400 -s 2 -b white
-  npx mmdc -i diagrams/sequence_diagram.mmd -o diagrams/sequence_diagram.png -w 2200 -s 2 -b white
-  npx marp --pdf --allow-local-files presentation/slides.md -o presentation/Final_Presentation.pdf
-  ```
+Requires `npm install`:
+```bash
+npx mmdc -i diagrams/class_diagram.mmd -o diagrams/class_diagram.png -w 2400 -s 2 -b white
+npx mmdc -i diagrams/sequence_diagram.mmd -o diagrams/sequence_diagram.png -w 2200 -s 2 -b white
+```

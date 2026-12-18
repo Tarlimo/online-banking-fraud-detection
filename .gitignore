@@ -11,3 +11,7 @@ node_modules/
 .DS_Store
 .vscode/
 .idea/
+
+# Local course deliverables (kept locally, not tracked in Git)
+presentation/
+report/
