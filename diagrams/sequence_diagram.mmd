@@ -1,0 +1,39 @@
+sequenceDiagram
+    autonumber
+    actor Client as Web Dashboard / FastAPI
+    participant Facade as BankingFacade
+    participant Proxy as AccountAccessProxy
+    participant Builder as TransactionBuilder
+    participant Chain as FraudHandler Chain
+    participant Events as TransactionEventManager
+    participant Observers as SMS / Email / SOC Observers
+
+    Client->>Facade: execute_transfer(sender, receiver, amount, signals)
+    Facade->>Proxy: wrap(sender, actor_role) & wrap(receiver, actor_role)
+    Facade->>Builder: with_accounts().with_amount().with_network_context().with_device_context().build()
+    Builder-->>Facade: Transaction (status=PENDING)
+
+    Facade->>Proxy: validate_transfer_access("WITHDRAW" & "DEPOSIT")
+    alt Account Frozen or Unauthorized Role
+        Proxy-->>Facade: raise AccountAccessDeniedError (Audit Logged)
+        Facade->>Events: notify(TRANSACTION_BLOCKED)
+        Events->>Observers: update(event) -> SMS + Email + SOC Ticket
+        Facade-->>Client: TransferOutcome(approved=False, blocked_by="AccountAccessProxy")
+    else Access Allowed
+        Proxy-->>Facade: OK (Pre-check Audit Logged)
+        Facade->>Chain: handle(FraudContext)
+        Note over Chain: 1. BalanceCheckHandler<br/>2. AmountLimitHandler (>$10,000)<br/>3. GeoLocationHandler (High-Risk IP/Geo)<br/>4. DeviceAndTimeHandler (Night + New Device)
+        alt Any Fraud Handler Blocks
+            Chain-->>Facade: FraudPipelineResult(approved=False, steps[])
+            Facade->>Events: notify(TRANSACTION_BLOCKED)
+            Events->>Observers: update(event) -> SMS + Email + SOC Ticket
+            Facade-->>Client: TransferOutcome(approved=False, trace)
+        else All 4 Handlers PASS
+            Chain-->>Facade: FraudPipelineResult(approved=True, steps[])
+            Facade->>Proxy: withdraw(amount, currency) & deposit(amount)
+            Proxy-->>Facade: Balances updated & Audit Logged
+            Facade->>Events: notify(TRANSACTION_APPROVED)
+            Events->>Observers: update(event) -> SMS + Email Receipt
+            Facade-->>Client: TransferOutcome(approved=True, trace, notifications)
+        end
+    end

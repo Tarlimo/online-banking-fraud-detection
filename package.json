@@ -1,0 +1,10 @@
+{
+  "name": "online-banking-fraud-detection",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SFT6212 Software Design Patterns Final Project — Online Banking and Fraud Detection System",
+  "devDependencies": {
+    "@marp-team/marp-cli": "^4.0.0",
+    "@mermaid-js/mermaid-cli": "^11.4.0"
+  }
+}

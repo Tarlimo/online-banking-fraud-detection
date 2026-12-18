@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Banking &amp; Fraud Detection System — SFT6212</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+    .badge-pass {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+    .badge-blocked {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <!-- Top Header -->
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-500/20">
+            OB
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">
+              Online Banking &amp; Fraud Detection System
+            </h1>
+            <p class="text-xs text-slate-400">
+              SFT6212 Software Design Patterns &middot; 6 GoF Patterns Live Architecture Demo
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-1.5 text-[11px] font-medium">
+        <span class="px-2.5 py-1 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/30">Factory Method</span>
+        <span class="px-2.5 py-1 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/30">Builder</span>
+        <span class="px-2.5 py-1 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30">Facade</span>
+        <span class="px-2.5 py-1 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30">Proxy</span>
+        <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Chain of Responsibility</span>
+        <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Observer</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <!-- Top Grid: Accounts Panel + Transfer & Fraud Simulator -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Left Column (5 cols): Accounts Panel & Factory Method Creator -->
+      <section class="lg:col-span-5 space-y-6">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-base font-semibold text-white">Accounts Panel</h2>
+              <p class="text-xs text-slate-400">Managed via <span class="text-blue-300 font-medium">Factory Method</span> &amp; <span class="text-purple-300 font-medium">Proxy</span></p>
+            </div>
+            <button
+              id="refreshBtn"
+              class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition"
+            >
+              Refresh
+            </button>
+          </div>
+
+          <div id="accountsList" class="space-y-3 max-h-[380px] overflow-y-auto pr-1">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Create New Account Form (Factory Method Demo) -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
+          <h3 class="text-sm font-semibold text-white mb-1">Open New Account</h3>
+          <p class="text-xs text-slate-400 mb-4">Demonstrates <span class="text-blue-300 font-medium">AccountFactory</span> creating distinct account products.</p>
+
+          <form id="createAccountForm" class="space-y-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Owner Full Name</label>
+              <input
+                type="text"
+                id="ownerName"
+                required
+                placeholder="e.g., Timur Akhmetov"
+                class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+              />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Account Type</label>
+                <select
+                  id="accountType"
+                  class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+                >
+                  <option value="debit">Debit Account</option>
+                  <option value="credit">Credit Account</option>
+                  <option value="multicurrency">Multi-Currency</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Currency</label>
+                <select
+                  id="accountCurrency"
+                  class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+                >
+                  <option value="USD">USD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="KZT">KZT</option>
+                  <option value="GBP">GBP</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Initial Balance</label>
+                <input
+                  type="number"
+                  id="initialBalance"
+                  min="0"
+                  step="0.01"
+                  value="5000"
+                  required
+                  class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+                />
+              </div>
+              <div id="overdraftField" class="hidden">
+                <label class="block text-xs text-slate-400 mb-1">Overdraft Limit</label>
+                <input
+                  type="number"
+                  id="overdraftLimit"
+                  min="0"
+                  step="100"
+                  value="5000"
+                  class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold text-white transition shadow-lg shadow-indigo-600/20"
+            >
+              Create Account via Factory Method
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Right Column (7 cols): Transfer & Fraud Simulator + Live Fraud Pipeline Trace -->
+      <section class="lg:col-span-7 space-y-6">
+        <!-- Transfer & Fraud Simulator Form -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-base font-semibold text-white">Transfer &amp; Fraud Simulator</h2>
+              <p class="text-xs text-slate-400">
+                Builds payload via <span class="text-blue-300 font-medium">TransactionBuilder</span> &amp; executes via <span class="text-purple-300 font-medium">BankingFacade</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Quick Demo Presets -->
+          <div class="mb-4">
+            <span class="block text-[11px] uppercase tracking-wider text-slate-400 mb-2">Quick Live Demo Scenarios</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="applyPreset('normal')" class="text-xs px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition">
+                Normal Transfer ($450)
+              </button>
+              <button type="button" onclick="applyPreset('aml')" class="text-xs px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition">
+                AML Limit ($12,500)
+              </button>
+              <button type="button" onclick="applyPreset('geo')" class="text-xs px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition">
+                Foreign High-Risk IP
+              </button>
+              <button type="button" onclick="applyPreset('night')" class="text-xs px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition">
+                Night + New Device ($1,200)
+              </button>
+              <button type="button" onclick="applyPreset('frozen')" class="text-xs px-2.5 py-1.5 rounded-lg bg-purple-500/15 hover:bg-purple-500/25 text-purple-300 border border-purple-500/30 transition">
+                Frozen Account (Proxy)
+              </button>
+            </div>
+          </div>
+
+          <form id="transferForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Sender Account</label>
+                <select id="senderId" required class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"></select>
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Receiver Account</label>
+                <select id="receiverId" required class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"></select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Amount</label>
+                <input
+                  type="number"
+                  id="transferAmount"
+                  min="1"
+                  step="0.01"
+                  value="450"
+                  required
+                  class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+                />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Currency</label>
+                <select id="transferCurrency" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500">
+                  <option value="USD">USD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="KZT">KZT</option>
+                  <option value="GBP">GBP</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Actor Role (Proxy RBAC)</label>
+                <select id="actorRole" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500">
+                  <option value="CUSTOMER">CUSTOMER (Allowed)</option>
+                  <option value="ADMIN">ADMIN (Allowed)</option>
+                  <option value="AUDITOR">AUDITOR (Read-Only / Denied)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Interactive Fraud Signal Toggles -->
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
+              <p class="text-xs font-medium text-slate-300 mb-2.5">Simulated Fraud Context Signals</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <label class="flex items-center gap-2.5 p-2 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer hover:border-slate-600 transition">
+                  <input type="checkbox" id="isNewDevice" class="w-4 h-4 rounded accent-rose-500" />
+                  <span class="text-xs text-slate-200">New Unrecognized Device</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer hover:border-slate-600 transition">
+                  <input type="checkbox" id="isNightTime" class="w-4 h-4 rounded accent-rose-500" />
+                  <span class="text-xs text-slate-200">Night Time (02:00 AM)</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer hover:border-slate-600 transition">
+                  <input type="checkbox" id="isForeignIp" class="w-4 h-4 rounded accent-rose-500" />
+                  <span class="text-xs text-slate-200">Foreign / High-Risk IP</span>
+                </label>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-sm font-semibold text-white transition shadow-lg shadow-emerald-600/20"
+            >
+              Execute Transfer Through Fraud Pipeline
+            </button>
+          </form>
+        </div>
+
+        <!-- Live Fraud Pipeline Trace Panel (Chain of Responsibility) -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-base font-semibold text-white">Live Fraud Pipeline Trace</h2>
+              <p class="text-xs text-slate-400">Step-by-step <span class="text-emerald-300 font-medium">Chain of Responsibility</span> execution trace</p>
+            </div>
+            <div id="pipelineStatusBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-800 text-slate-400">
+              Awaiting Transfer
+            </div>
+          </div>
+
+          <div id="pipelineSummary" class="hidden mb-3 p-3 rounded-xl text-xs border"></div>
+
+          <div id="pipelineTrace" class="space-y-2.5">
+            <div class="text-xs text-slate-500 py-6 text-center border border-dashed border-slate-800 rounded-xl">
+              Submit a transfer above to watch each handler (Balance &rarr; Amount Limit &rarr; GeoLocation &rarr; Device &amp; Time) evaluate in real time.
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom Section: Real-Time Notifications Feed (Observer) + Proxy Audit Log -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-base font-semibold text-white">Real-Time Event Feed &amp; Security Audit Log</h2>
+          <p class="text-xs text-slate-400">
+            Notifications dispatched by <span class="text-emerald-300 font-medium">Observer</span> subscribers (SMS, Email, SOC) &amp; access records from <span class="text-purple-300 font-medium">AccountAccessProxy</span>
+          </p>
+        </div>
+        <div class="flex gap-2">
+          <button id="tabNotifications" onclick="switchFeedTab('notifications')" class="text-xs px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white font-medium transition">
+            Observer Notifications (<span id="notifCount">0</span>)
+          </button>
+          <button id="tabAudit" onclick="switchFeedTab('audit')" class="text-xs px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 font-medium transition">
+            Proxy Audit Log (<span id="auditCount">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <div id="notificationsFeed" class="grid grid-cols-1 md:grid-cols-3 gap-3 max-h-[340px] overflow-y-auto pr-1">
+        <div class="col-span-full text-xs text-slate-500 py-8 text-center border border-dashed border-slate-800 rounded-xl">
+          No notifications yet. Execute a transfer to trigger SMS, Email, and Security Officer observers.
+        </div>
+      </div>
+
+      <div id="auditLogFeed" class="hidden overflow-x-auto max-h-[340px] overflow-y-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-slate-800 text-slate-400">
+              <th class="py-2 px-3">Time (UTC)</th>
+              <th class="py-2 px-3">Account</th>
+              <th class="py-2 px-3">Role</th>
+              <th class="py-2 px-3">Operation</th>
+              <th class="py-2 px-3">Decision</th>
+              <th class="py-2 px-3">Reason</th>
+            </tr>
+          </thead>
+          <tbody id="auditTableBody" class="divide-y divide-slate-800/70"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let cachedAccounts = [];
+
+    const accountTypeSelect = document.getElementById("accountType");
+    const overdraftField = document.getElementById("overdraftField");
+    accountTypeSelect.addEventListener("change", () => {
+      overdraftField.classList.toggle("hidden", accountTypeSelect.value !== "credit");
+    });
+
+    function formatMoney(amount, currency = "USD") {
+      const symbol = { USD: "$", EUR: "€", GBP: "£", KZT: "₸" }[currency] || "";
+      return `${symbol}${Number(amount).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${currency}`;
+    }
+
+    async function fetchAllData() {
+      const [accRes, notifRes, auditRes] = await Promise.all([
+        fetch("/api/accounts"),
+        fetch("/api/notifications"),
+        fetch("/api/audit-logs"),
+      ]);
+      const accounts = await accRes.json();
+      const notifications = await notifRes.json();
+      const auditLogs = await auditRes.json();
+
+      cachedAccounts = accounts;
+      renderAccounts(accounts);
+      populateAccountSelectors(accounts);
+      renderNotifications(notifications);
+      renderAuditLogs(auditLogs);
+    }
+
+    function renderAccounts(accounts) {
+      const container = document.getElementById("accountsList");
+      container.innerHTML = accounts.map((acc) => {
+        const typeColor = {
+          debit: "bg-sky-500/15 text-sky-300 border-sky-500/30",
+          credit: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+          multicurrency: "bg-teal-500/15 text-teal-300 border-teal-500/30",
+        }[acc.account_type] || "bg-slate-800 text-slate-300";
+
+        const statusBadge = acc.is_frozen
+          ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40">FROZEN</span>`
+          : `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">ACTIVE</span>`;
+
+        return `
+          <div class="p-3.5 rounded-xl bg-slate-950 border ${acc.is_frozen ? "border-rose-500/40" : "border-slate-800"} flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-mono text-xs font-bold text-indigo-300">${acc.account_id}</span>
+                <span class="text-[10px] uppercase font-semibold px-2 py-0.5 rounded border ${typeColor}">${acc.account_type}</span>
+                ${statusBadge}
+              </div>
+              <p class="text-sm font-semibold text-white mt-1 truncate">${acc.owner_name}</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">${acc.details || ""}</p>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="text-sm font-bold text-white">${formatMoney(acc.balance, acc.currency)}</p>
+              <button
+                onclick="toggleFreeze('${acc.account_id}', ${!acc.is_frozen})"
+                class="mt-1.5 text-[11px] px-2.5 py-1 rounded-md border transition ${
+                  acc.is_frozen
+                    ? "bg-emerald-500/15 border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/25"
+                    : "bg-rose-500/15 border-rose-500/30 text-rose-300 hover:bg-rose-500/25"
+                }"
+              >
+                ${acc.is_frozen ? "Unfreeze" : "Freeze"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function populateAccountSelectors(accounts) {
+      const senderSel = document.getElementById("senderId");
+      const receiverSel = document.getElementById("receiverId");
+      const prevSender = senderSel.value;
+      const prevReceiver = receiverSel.value;
+
+      const options = accounts.map((acc) =>
+        `<option value="${acc.account_id}">${acc.account_id} — ${acc.owner_name} (${acc.account_type.toUpperCase()}${acc.is_frozen ? ", FROZEN" : ""})</option>`
+      ).join("");
+
+      senderSel.innerHTML = options;
+      receiverSel.innerHTML = options;
+
+      if (prevSender && accounts.some((a) => a.account_id === prevSender)) {
+        senderSel.value = prevSender;
+      } else if (accounts.length > 0) {
+        senderSel.value = accounts[0].account_id;
+      }
+
+      if (prevReceiver && accounts.some((a) => a.account_id === prevReceiver)) {
+        receiverSel.value = prevReceiver;
+      } else if (accounts.length > 1) {
+        receiverSel.value = accounts[1].account_id;
+      }
+    }
+
+    async function toggleFreeze(accountId, frozen) {
+      await fetch(`/api/accounts/${accountId}/freeze`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ frozen, actor_role: "ADMIN" }),
+      });
+      await fetchAllData();
+    }
+
+    document.getElementById("createAccountForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        account_type: document.getElementById("accountType").value,
+        owner_name: document.getElementById("ownerName").value.trim(),
+        initial_balance: parseFloat(document.getElementById("initialBalance").value),
+        currency: document.getElementById("accountCurrency").value,
+        overdraft_limit: parseFloat(document.getElementById("overdraftLimit").value || "5000"),
+      };
+      const res = await fetch("/api/accounts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) {
+        const err = await res.json();
+        alert(err.detail || "Failed to create account");
+        return;
+      }
+      document.getElementById("ownerName").value = "";
+      await fetchAllData();
+    });
+
+    function applyPreset(preset) {
+      const senderSel = document.getElementById("senderId");
+      const receiverSel = document.getElementById("receiverId");
+      const amountEl = document.getElementById("transferAmount");
+      const roleEl = document.getElementById("actorRole");
+      const newDevEl = document.getElementById("isNewDevice");
+      const nightEl = document.getElementById("isNightTime");
+      const foreignEl = document.getElementById("isForeignIp");
+
+      roleEl.value = "CUSTOMER";
+      newDevEl.checked = false;
+      nightEl.checked = false;
+      foreignEl.checked = false;
+
+      if (cachedAccounts.some((a) => a.account_id === "DEB-1001")) senderSel.value = "DEB-1001";
+      if (cachedAccounts.some((a) => a.account_id === "CRD-2001")) receiverSel.value = "CRD-2001";
+
+      if (preset === "normal") {
+        amountEl.value = "450";
+      } else if (preset === "aml") {
+        amountEl.value = "12500";
+      } else if (preset === "geo") {
+        amountEl.value = "800";
+        foreignEl.checked = true;
+      } else if (preset === "night") {
+        amountEl.value = "1200";
+        newDevEl.checked = true;
+        nightEl.checked = true;
+      } else if (preset === "frozen") {
+        if (cachedAccounts.some((a) => a.account_id === "DEB-9999")) senderSel.value = "DEB-9999";
+        amountEl.value = "300";
+      }
+    }
+
+    document.getElementById("transferForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const isForeign = document.getElementById("isForeignIp").checked;
+      const payload = {
+        sender_id: document.getElementById("senderId").value,
+        receiver_id: document.getElementById("receiverId").value,
+        amount: parseFloat(document.getElementById("transferAmount").value),
+        currency: document.getElementById("transferCurrency").value,
+        ip_address: isForeign ? "185.220.101.45" : "192.168.1.42",
+        geolocation: isForeign ? "High-Risk Foreign IP (Tor Exit Node)" : "Almaty, KZ",
+        is_new_device: document.getElementById("isNewDevice").checked,
+        is_night_time: document.getElementById("isNightTime").checked,
+        actor_role: document.getElementById("actorRole").value,
+        description: "Dashboard simulated transfer",
+      };
+
+      const res = await fetch("/api/transfers", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (!res.ok) {
+        const err = await res.json();
+        alert(err.detail || "Transfer request failed");
+        return;
+      }
+
+      const data = await res.json();
+      renderPipelineTrace(data);
+      await fetchAllData();
+    });
+
+    function renderPipelineTrace(outcome) {
+      const badge = document.getElementById("pipelineStatusBadge");
+      const summary = document.getElementById("pipelineSummary");
+      const container = document.getElementById("pipelineTrace");
+      const tx = outcome.transaction;
+      const pipe = outcome.fraud_pipeline;
+
+      summary.classList.remove("hidden");
+      if (outcome.approved) {
+        badge.className = "text-xs font-semibold px-3 py-1 rounded-full badge-pass";
+        badge.textContent = `APPROVED • Risk ${pipe.total_risk_score}`;
+        summary.className = "mb-3 p-3 rounded-xl text-xs border bg-emerald-950/50 border-emerald-500/40 text-emerald-200";
+        summary.innerHTML = `<strong>${tx.transaction_id}</strong>: Transferred <strong>${formatMoney(tx.amount, tx.currency)}</strong> (Fee: $${tx.fee.toFixed(2)}) from <code>${tx.sender_account_id}</code> to <code>${tx.receiver_account_id}</code>.`;
+      } else {
+        badge.className = "text-xs font-semibold px-3 py-1 rounded-full badge-blocked";
+        badge.textContent = `BLOCKED by ${pipe.blocked_by} • Risk ${pipe.total_risk_score}`;
+        summary.className = "mb-3 p-3 rounded-xl text-xs border bg-rose-950/50 border-rose-500/40 text-rose-200";
+        summary.innerHTML = `<strong>${tx.transaction_id} BLOCKED</strong>: ${pipe.block_reason}`;
+      }
+
+      container.innerHTML = pipe.steps.map((step, idx) => {
+        const passed = step.status === "PASS";
+        return `
+          <div class="p-3 rounded-xl bg-slate-950 border ${passed ? "border-emerald-500/30" : "border-rose-500/50"} flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
+                passed ? "bg-emerald-500/20 text-emerald-300" : "bg-rose-500/20 text-rose-300"
+              }">${idx + 1}</span>
+              <div>
+                <p class="text-xs font-semibold text-white">${step.handler_name}</p>
+                <p class="text-xs text-slate-400 mt-0.5">${step.reason}</p>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-full ${passed ? "badge-pass" : "badge-blocked"}">
+                ${step.status}
+              </span>
+              <p class="text-[10px] text-slate-500 mt-1">Risk +${step.risk_score}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderNotifications(notifications) {
+      document.getElementById("notifCount").textContent = notifications.length;
+      const container = document.getElementById("notificationsFeed");
+      if (!notifications.length) return;
+
+      container.innerHTML = notifications.map((n) => {
+        const styles = {
+          SMS: { border: "border-sky-500/30", badge: "bg-sky-500/20 text-sky-300", label: "SMS Observer" },
+          EMAIL: { border: "border-indigo-500/30", badge: "bg-indigo-500/20 text-indigo-300", label: "Email Observer" },
+          SECURITY_ALERT: { border: "border-rose-500/50 bg-rose-950/20", badge: "bg-rose-500/25 text-rose-300", label: "SOC Security Alert" },
+        }[n.channel] || { border: "border-slate-800", badge: "bg-slate-800 text-slate-300", label: n.channel };
+
+        return `
+          <div class="p-3.5 rounded-xl bg-slate-950 border ${styles.border} flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded ${styles.badge}">${styles.label}</span>
+                <span class="text-[10px] font-mono text-slate-500">${n.notification_id}</span>
+              </div>
+              <p class="text-xs font-semibold text-white">${n.title}</p>
+              <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">${n.message}</p>
+            </div>
+            <div class="flex items-center justify-between text-[10px] text-slate-500 pt-2 border-t border-slate-800/80">
+              <span>To: ${n.recipient}</span>
+              <span>${new Date(n.timestamp).toLocaleTimeString()}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAuditLogs(entries) {
+      document.getElementById("auditCount").textContent = entries.length;
+      const tbody = document.getElementById("auditTableBody");
+      tbody.innerHTML = entries.map((e) => `
+        <tr class="hover:bg-slate-950/60">
+          <td class="py-2 px-3 font-mono text-[11px] text-slate-400">${new Date(e.timestamp).toLocaleTimeString()}</td>
+          <td class="py-2 px-3 font-mono text-indigo-300">${e.account_id}</td>
+          <td class="py-2 px-3 text-slate-300">${e.actor_role}</td>
+          <td class="py-2 px-3 font-medium text-white">${e.operation}</td>
+          <td class="py-2 px-3">
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${e.allowed ? "badge-pass" : "badge-blocked"}">
+              ${e.allowed ? "ALLOWED" : "DENIED"}
+            </span>
+          </td>
+          <td class="py-2 px-3 text-slate-400">${e.reason}</td>
+        </tr>
+      `).join("");
+    }
+
+    function switchFeedTab(tab) {
+      const notifBtn = document.getElementById("tabNotifications");
+      const auditBtn = document.getElementById("tabAudit");
+      const notifFeed = document.getElementById("notificationsFeed");
+      const auditFeed = document.getElementById("auditLogFeed");
+
+      if (tab === "notifications") {
+        notifFeed.classList.remove("hidden");
+        auditFeed.classList.add("hidden");
+        notifBtn.className = "text-xs px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white font-medium transition";
+        auditBtn.className = "text-xs px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 font-medium transition";
+      } else {
+        notifFeed.classList.add("hidden");
+        auditFeed.classList.remove("hidden");
+        auditBtn.className = "text-xs px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white font-medium transition";
+        notifBtn.className = "text-xs px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 font-medium transition";
+      }
+    }
+
+    document.getElementById("refreshBtn").addEventListener("click", fetchAllData);
+    fetchAllData();
+  </script>
+</body>
+</html>
