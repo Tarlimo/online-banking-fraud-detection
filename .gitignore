@@ -16,3 +16,15 @@ node_modules/
 presentation/
 report/
 yulduz.sqlite3*
+
+# Local settings and simulation data
+.env
+.env.*
+!.env.example
+*.sqlite3*
+*.sqlite
+*.db
+*.db-*
+.ruff_cache/
+.coverage
+htmlcov/
